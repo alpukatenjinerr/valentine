@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentinenya piktor biru hehe</title>
+    <style>
+        :root {
+            --color-env: #add8e6;    /* Biru muda luar */
+            --color-env2: #87ceeb;   /* Biru langit dalam */
+            --color-paper: #ffffff;  /* Kertas putih */
+            --color-text: #004b8d;   /* Tulisan biru tua */
+        }
+
+        body {
+            background-color: #e0f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Hujan Love Putih */
+        .heart-rain {
+            position: absolute;
+            top: -10%;
+            color: white;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        /* Container Amplop */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: 0.5s;
+            z-index: 10;
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--color-env);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            border-top: 100px solid transparent;
+            border-right: 150px solid var(--color-env2);
+            border-bottom: 100px solid var(--color-env2);
+            border-left: 150px solid transparent;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid var(--color-env);
+            transform-origin: top;
+            transition: 0.4s ease;
+            z-index: 3;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 260px;
+            height: 180px;
+            background: var(--color-paper);
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: 0.5s ease;
+            z-index: 1;
+            border-radius: 5px;
+        }
+
+        .letter h2 {
+            font-size: 18px;
+            color: var(--color-text);
+            margin-top: 10px;
+        }
+
+        .letter p {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* Efek Buka */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-110px);
+            z-index: 4;
+            height: 200px;
+        }
+
+        .seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            font-size: 30px;
+            transition: 0.3s;
+        }
+
+        .envelope-wrapper.open .seal {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelope">
+        <div class="flap"></div>
+        <div class="envelope"></div>
+        <div class="letter">
+            <h2>Happy valentine's day 💙</h2>
+            <p>aku tau pasti ga ada yg kasi kalian letter hari ini, jadi biar aku aja yg kasih <br> Thank u for being a good friend for piktor </p>
+            <p><b>anw letternya biru soalnya ak gasuka pink</b></p>
+        </div>
+        <div class="seal">🤍</div>
+    </div>
+
+    <script>
+        // Buka-tutup amplop
+        const envelope = document.getElementById('envelope');
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+        });
+
+        // Bikin hujan Love Putih
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            heart.innerHTML = '🤍'; // Karakter love putih
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // Kecepatan jatuh
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = Math.random() * 10 + 15 + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 200);
+    </script>
+</body>
+</html>
